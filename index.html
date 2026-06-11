@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Confetti layer (full-screen canvas) -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <main class="app" role="main">
+      <!-- ========================================================= -->
+      <!-- 1) Gift Section (Initial Entry) -->
+      <!-- ========================================================= -->
+      <button id="startBtn" class="glow-btn" type="button" aria-label="Tap to open gift">
+        <span class="gift-box" aria-hidden="true">
+          <span class="gift-box__lid"></span>
+          <span class="gift-box__body"></span>
+          <span class="gift-box__ribbon gift-box__ribbon--v"></span>
+          <span class="gift-box__ribbon gift-box__ribbon--h"></span>
+          <span class="gift-box__bow gift-box__bow--left"></span>
+          <span class="gift-box__bow gift-box__bow--right"></span>
+          <span class="gift-box__shine"></span>
+          <span class="gift-box__shadow"></span>
+        </span>
+        <span class="glow-btn__text">Tap to open</span>
+      </button>
+
+      <!-- ========================================================= -->
+      <!-- 2) Balloon Overlay Container (First Transition) -->
+      <!-- ========================================================= -->
+      <div id="balloonLayer" class="balloon-layer" aria-hidden="true"></div>
+
+      <!-- ========================================================= -->
+      <!-- 3) Cake Section (Enter from right via CSS/JS) -->
+      <!-- ========================================================= -->
+      <section id="cakeZone" class="cake-zone" aria-hidden="true">
+        <div id="cake" class="cake" aria-hidden="true">
+          <div class="cake__stack" aria-hidden="true">
+            <div class="cake__top"></div>
+            <div class="cake__middle"></div>
+            <div class="cake__base"></div>
+          </div>
+
+          <div class="candles" aria-hidden="true">
+            <div class="candle" data-candle="0">
+              <div class="candle__wick"></div>
+              <div class="flame"></div>
+            </div>
+            <div class="candle" data-candle="1">
+              <div class="candle__wick"></div>
+              <div class="flame"></div>
+            </div>
+            <div class="candle" data-candle="2">
+              <div class="candle__wick"></div>
+              <div class="flame"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 4) Blow Action -->
+      <!-- ========================================================= -->
+      <button id="blowBtn" class="blow-btn" type="button" aria-label="Blow me" hidden>
+        Blow me
+      </button>
+      <div id="smokeLayer" class="smoke-layer" aria-hidden="true"></div>
+
+      <!-- ========================================================= -->
+      <!-- 5) Second Balloon Transition -->
+      <!-- Reuses the same #balloonLayer via script.js -->
+      <!-- ========================================================= -->
+
+      <!-- ========================================================= -->
+      <!-- 6) Note Section (Typewriter Scene) -->
+      <!-- ========================================================= -->
+      <section id="noteZone" class="note-zone" aria-hidden="true" hidden>
+        <article class="note-paper">
+          <div class="note-paper__title">A small birthday wish</div>
+          <div class="typewriter" aria-label="Happy Birthday message">
+            <span id="typedText" class="typewriter__text"></span>
+            <span id="typeCursor" class="typewriter__cursor" aria-hidden="true">|</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- 7) Audio System -->
+    <audio id="hbAudio" preload="auto" src="assets/happy-birthday.mp3"></audio>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
